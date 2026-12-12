@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consolesboard: all your terminals on one board</title>
+  <meta name="description" content="Run up to eight terminals side by side in one window: PowerShell, Command Prompt, WSL, Git Bash or any command-line app. Name and color each one, collapse what you're not watching, and get alerts when output matches. Free on the Microsoft Store.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0D0D11">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Consolesboard: all your terminals on one board">
+  <meta property="og:description" content="Up to eight terminals side by side in one window. Local, no account. Free for Windows.">
+  <meta property="og:image" content="assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+      <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M15 4v16"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3"/><path d="M12 15h5"/></symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m7 11 5-5 5 5"/><path d="m7 18 5-5 5 5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7"/><path d="M19 12.9a10 10 0 0 0-2.3-1.6"/><path d="M2 8.8a15 15 0 0 1 4.2-2.6"/><path d="M22 8.8A15 15 0 0 0 11 5"/><path d="M12 20h.01"/></symbol>
+      <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M6.7 6.7C4.3 8.2 2.7 10.4 2 12c1.5 3.5 5.4 7 10 7 1.9 0 3.6-.6 5.1-1.5"/><path d="M10 5.2c.6-.1 1.3-.2 2-.2 4.6 0 8.5 3.5 10 7-.4 1-1.1 2.1-2 3.1"/><path d="M14.1 14.1a3 3 0 0 1-4.2-4.2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Consolesboard home">
+        <img src="assets/icon-192.png" width="32" height="32" alt="">
+        <span>Consolesboard</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#video">Trailer</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="btn btn-primary btn-sm store-link" href="https://apps.microsoft.com/detail/9P68DXTHSHN1">
+        <svg class="icon"><use href="#i-download"/></svg>Get it free
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-notes" aria-hidden="true">
+        <span class="mini n-teal" style="--x:4%;--y:18%;--r:-8deg"></span>
+        <span class="mini n-amber" style="--x:12%;--y:62%;--r:6deg"></span>
+        <span class="mini n-rose" style="--x:84%;--y:14%;--r:9deg"></span>
+        <span class="mini n-blue" style="--x:90%;--y:56%;--r:-5deg"></span>
+        <span class="mini n-olive small" style="--x:22%;--y:36%;--r:12deg"></span>
+        <span class="mini n-indigo small" style="--x:74%;--y:40%;--r:-12deg"></span>
+      </div>
+
+      <div class="wrap hero-copy">
+        <p class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Free for Windows 10 and 11</p>
+        <h1>All your terminals, <span class="hl">on one board.</span></h1>
+        <p class="lede">Run your dev server, tests, build, logs and a shell side by side in one window. Up to eight consoles, each with its own name and color, arranged your way and back where you left them.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg store-link" href="https://apps.microsoft.com/detail/9P68DXTHSHN1">
+            <svg class="icon"><use href="#i-download"/></svg>
+            <span><small>Download from the</small>Microsoft Store</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#video">
+            <svg class="icon icon-fill"><use href="#i-play"/></svg>Watch the trailer
+          </a>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li>Free</li>
+          <li>Runs locally</li>
+          <li>No account</li>
+          <li>x64 and ARM64</li>
+        </ul>
+      </div>
+
+      <div class="wrap hero-shot">
+        <figure class="window">
+          <img src="assets/shots/01-board.webp" width="1920" height="1080"
+               alt="Consolesboard with six colored terminals in three columns: a web server, tests, a system monitor, a build, logs and Git.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Built for working in the terminal</p>
+          <h2>One window. Every console in view.</h2>
+          <p>No more hunting through tabs and windows for the one that just failed. Consolesboard gives every program its own pane, its own color and its own number.</p>
+        </header>
+
+        <div class="features">
+          <article class="note-card n-teal">
+            <header><span class="chip">1</span><h3>Side by side</h3><svg class="icon"><use href="#i-columns"/></svg></header>
+            <p>Up to eight consoles in one to four columns. Drag a header to reorder, drag an edge to resize, double-click to expand one.</p>
+          </article>
+          <article class="note-card n-amber">
+            <header><span class="chip">2</span><h3>Your shells</h3><svg class="icon"><use href="#i-terminal"/></svg></header>
+            <p>Command Prompt, Windows PowerShell, PowerShell 7, WSL, Git Bash and Nushell are found for you, or launch any command-line app.</p>
+          </article>
+          <article class="note-card n-indigo">
+            <header><span class="chip">3</span><h3>Collapse to a chip</h3><svg class="icon"><use href="#i-collapse"/></svg></header>
+            <p>Shrink panes you're not watching to a chip above the board. Their programs keep running, and the chip shows new output.</p>
+          </article>
+          <article class="note-card n-rose">
+            <header><span class="chip">4</span><h3>Output alerts</h3><svg class="icon"><use href="#i-bell"/></svg></header>
+            <p>Enter text or a pattern like ERROR|FAILED and the pane lights up when a line matches, with a Windows notification when you're elsewhere.</p>
+          </article>
+          <article class="note-card n-blue">
+            <header><span class="chip">5</span><h3>Workspaces</h3><svg class="icon"><use href="#i-layout"/></svg></header>
+            <p>Save a board as a workspace and switch between projects, or keep it in your project folder as a .consolesboard file.</p>
+          </article>
+          <article class="note-card n-olive">
+            <header><span class="chip">6</span><h3>Start with one click</h3><svg class="icon"><use href="#i-send"/></svg></header>
+            <p>Give a console a startup command, folder, arguments and environment variables, save it as a profile, and restart it when it exits.</p>
+          </article>
+          <article class="note-card n-terracotta">
+            <header><span class="chip">7</span><h3>Search the scrollback</h3><svg class="icon"><use href="#i-search"/></svg></header>
+            <p>Ctrl+F finds text in a pane's output with a live match count. Copy, clear or save the output from the pane's menu.</p>
+          </article>
+          <article class="note-card n-slate">
+            <header><span class="chip">8</span><h3>Pick up where you left off</h3><svg class="icon"><use href="#i-history"/></svg></header>
+            <p>Layouts and sizes are saved as you work, and earlier output is shown again when a workspace opens. Turn it off any time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section video-band" id="video">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Quick tour</p>
+          <h2>See Consolesboard in action</h2>
+        </header>
+        <div class="player">
+          <video id="trailer" controls playsinline preload="none" poster="assets/trailer-poster.webp" width="1920" height="1080">
+            <source src="assets/trailer.mp4" type="video/mp4">
+            Your browser can't play this video. <a href="assets/trailer.mp4">Download the trailer</a>.
+          </video>
+          <button class="play" type="button" aria-label="Play the trailer">
+            <svg class="icon icon-fill"><use href="#i-play"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">A closer look</p>
+          <h2>Everything running. Nothing in the way.</h2>
+        </header>
+
+        <div class="showcase">
+          <div class="show-row">
+            <button class="shot" type="button" data-index="3">
+              <img src="assets/shots/04-collapse-and-alerts-960.webp" srcset="assets/shots/04-collapse-and-alerts-960.webp 960w, assets/shots/04-collapse-and-alerts.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" width="1920" height="1080" loading="lazy" alt="Two panes collapsed to chips above a two-column board, with the Logs pane highlighted by an alert match.">
+            </button>
+            <div class="show-text">
+              <span class="tag n-rose">Alerts</span>
+              <h3>Know the moment something breaks</h3>
+              <p>Collapse what you're not watching. When a line matches your alert, the pane or its chip lights up, even while you work in another pane.</p>
+            </div>
+          </div>
+          <div class="show-row flip">
+            <button class="shot" type="button" data-index="2">
+              <img src="assets/shots/03-focus-and-search-960.webp" srcset="assets/shots/03-focus-and-search-960.webp 960w, assets/shots/03-focus-and-search.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" width="1920" height="1080" loading="lazy" alt="One terminal expanded to fill the window, with search matches highlighted.">
+            </button>
+            <div class="show-text">
+              <span class="tag n-teal">Focus and search</span>
+              <h3>Expand one console, find any line</h3>
+              <p>Double-click a header to give one console the whole window, then Ctrl+F through its scrollback. Press Esc and the board is back.</p>
+            </div>
+          </div>
+          <div class="show-row">
+            <button class="shot" type="button" data-index="1">
+              <img src="assets/shots/02-new-console-960.webp" srcset="assets/shots/02-new-console-960.webp 960w, assets/shots/02-new-console.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" width="1920" height="1080" loading="lazy" alt="The New console dialog with a profile, startup command, color, environment variables and an alert pattern.">
+            </button>
+            <div class="show-text">
+              <span class="tag n-amber">Set up once</span>
+              <h3>Every console starts the way you need it</h3>
+              <p>Pick a shell, a folder and a color, add a startup command and environment variables, and turn on automatic restart for servers.</p>
+            </div>
+          </div>
+          <div class="show-row flip">
+            <button class="shot" type="button" data-index="7">
+              <img src="assets/shots/08-eight-consoles-960.webp" srcset="assets/shots/08-eight-consoles-960.webp 960w, assets/shots/08-eight-consoles.webp 1920w" sizes="(min-width: 960px) 58vw, 100vw" width="1920" height="1080" loading="lazy" alt="Eight terminals in four columns.">
+            </button>
+            <div class="show-text">
+              <span class="tag n-indigo">Workspaces</span>
+              <h3>A board for every project</h3>
+              <p>Save each board as a workspace with its panes, colors, columns and sizes, and switch between them from the toolbar.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="gallery-title">All screenshots</h3>
+        <ul class="gallery" id="gallery">
+          <li><button class="shot" type="button" data-index="0"><img src="assets/shots/01-board-960.webp" width="960" height="540" loading="lazy" alt="Six terminals on one board: a web server, tests, a system monitor, a build, logs and Git."></button></li>
+          <li><button class="shot" type="button" data-index="1"><img src="assets/shots/02-new-console-960.webp" width="960" height="540" loading="lazy" alt="Pick a shell, name and color, then add a startup command, environment variables and an output alert."></button></li>
+          <li><button class="shot" type="button" data-index="2"><img src="assets/shots/03-focus-and-search-960.webp" width="960" height="540" loading="lazy" alt="Expand a pane to the full window and search its output."></button></li>
+          <li><button class="shot" type="button" data-index="3"><img src="assets/shots/04-collapse-and-alerts-960.webp" width="960" height="540" loading="lazy" alt="Collapse panes you aren't watching. Logs lights up when a line matches ERROR."></button></li>
+          <li><button class="shot" type="button" data-index="4"><img src="assets/shots/05-context-menu-960.webp" width="960" height="540" loading="lazy" alt="Copy, paste, find, clear or save a pane's output from its menu."></button></li>
+          <li><button class="shot" type="button" data-index="5"><img src="assets/shots/06-save-workspace-960.webp" width="960" height="540" loading="lazy" alt="Save each board as a workspace and switch between projects."></button></li>
+          <li><button class="shot" type="button" data-index="6"><img src="assets/shots/07-empty-board-960.webp" width="960" height="540" loading="lazy" alt="Start from an empty board with the keyboard shortcuts at hand."></button></li>
+          <li><button class="shot" type="button" data-index="7"><img src="assets/shots/08-eight-consoles-960.webp" width="960" height="540" loading="lazy" alt="Up to eight consoles in up to four columns."></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section keys-band">
+      <div class="wrap keys-grid">
+        <div>
+          <p class="kicker">Built for the keyboard</p>
+          <h2>Your hands never leave the keys</h2>
+          <p class="muted">Jump between panes, search, collapse and copy without reaching for the mouse.</p>
+        </div>
+        <dl class="keys">
+          <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></dt><dd>New console</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Jump to a pane</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>F</kbd></dt><dd>Search output</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd></dt><dd>Collapse a pane</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></dt><dd>Copy</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>V</kbd></dt><dd>Paste</dd></div>
+          <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>K</kbd></dt><dd>Clear</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Back to the board</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Private by design</p>
+          <h2>Your terminals stay on your PC</h2>
+          <p>Consolesboard makes no network connections of its own. It runs the programs you choose and keeps its boards and saved output on your device.</p>
+        </header>
+        <ul class="pillars">
+          <li><svg class="icon"><use href="#i-wifi-off"/></svg><strong>Runs locally</strong><span>Everything happens on your PC, with or without a connection.</span></li>
+          <li><svg class="icon"><use href="#i-user-x"/></svg><strong>No account</strong><span>No sign-up and no sign-in. Install it and open a console.</span></li>
+          <li><svg class="icon"><use href="#i-eye-off"/></svg><strong>No tracking</strong><span>No ads, no analytics, no telemetry. Not even on this page.</span></li>
+          <li><svg class="icon"><use href="#i-shield"/></svg><strong>You decide</strong><span>Turn off saved output, or delete it, in Settings at any time.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap final-inner">
+        <img src="assets/icon-192.png" width="96" height="96" alt="">
+        <h2>Bring your terminals together</h2>
+        <p>Free on the Microsoft Store for Windows 10 (version 1809 or later) and Windows 11.</p>
+        <a class="btn btn-primary btn-lg store-link" href="https://apps.microsoft.com/detail/9P68DXTHSHN1">
+          <svg class="icon"><use href="#i-download"/></svg>
+          <span><small>Download from the</small>Microsoft Store</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/icon-192.png" width="24" height="24" alt=""><span>Consolesboard</span></a>
+      <nav aria-label="Footer">
+        <a class="store-link" href="https://apps.microsoft.com/detail/9P68DXTHSHN1">Microsoft Store</a>
+        <a href="https://debmis.github.io/consoleboard-privacy/">Privacy policy</a>
+        <a href="mailto:stackandflowtech@gmail.com">Support</a>
+      </nav>
+      <p>© 2026 Polestar. Microsoft Store is a trademark of the Microsoft group of companies.</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-close" type="button" aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot"><svg class="icon"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next screenshot"><svg class="icon"><use href="#i-right"/></svg></button>
+  </dialog>
+</body>
+</html>
